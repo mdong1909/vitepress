@@ -36,22 +36,107 @@ export declare const useLayout: () => {
   hasLocalNav: ComputedRef<boolean>
 }
 
-// TODO: add props for these
-export declare const VPBadge: DefineComponent
-export declare const VPButton: DefineComponent
-export declare const VPDocAsideSponsors: DefineComponent
-export declare const VPFeatures: DefineComponent
+export interface Feature {
+  icon?: DefaultTheme.FeatureIcon
+  title: string
+  details: string
+  link?: string
+  linkText?: string
+  rel?: string
+  target?: string
+}
+
+export interface Sponsor {
+  name: string
+  img: string
+  url: string
+}
+
+export interface Sponsors {
+  tier?: string
+  size?: 'xmini' | 'mini' | 'small' | 'medium' | 'big'
+  items: Sponsor[]
+}
+
+export declare const VPBadge: DefineComponent<{
+  text?: string
+  type?: 'info' | 'tip' | 'warning' | 'danger'
+}>
+
+export declare const VPButton: DefineComponent<{
+  tag?: string
+  size?: 'medium' | 'big'
+  theme?: 'brand' | 'alt' | 'sponsor'
+  text?: string
+  href?: string
+  target?: string
+  rel?: string
+}>
+
+export declare const VPDocAsideSponsors: DefineComponent<{
+  tier?: string
+  size?: 'xmini' | 'mini' | 'small'
+  data: Sponsors[] | Sponsor[]
+}>
+
+export declare const VPFeatures: DefineComponent<{
+  features: Feature[]
+}>
+
 export declare const VPHomeContent: DefineComponent
+
 export declare const VPHomeFeatures: DefineComponent
+
 export declare const VPHomeHero: DefineComponent
-export declare const VPHomeSponsors: DefineComponent
-export declare const VPImage: DefineComponent
-export declare const VPLink: DefineComponent
+
+export declare const VPHomeSponsors: DefineComponent<{
+  message?: string
+  actionText?: string
+  actionLink?: string
+  data: Sponsors[]
+}>
+
+export declare const VPImage: DefineComponent<{
+  image: DefaultTheme.ThemeableImage
+  alt?: string
+}>
+
+export declare const VPLink: DefineComponent<{
+  tag?: string
+  href?: string
+  noIcon?: boolean
+  target?: string
+  rel?: string
+}>
+
 export declare const VPNavBarSearch: DefineComponent
-export declare const VPSocialLink: DefineComponent
-export declare const VPSocialLinks: DefineComponent
-export declare const VPSponsors: DefineComponent
-export declare const VPTeamMembers: DefineComponent
+
+export declare const VPSocialLink: DefineComponent<{
+  icon: DefaultTheme.SocialLinkIcon
+  link: string
+  ariaLabel?: string
+  me: boolean
+}>
+
+export declare const VPSocialLinks: DefineComponent<{
+  links: DefaultTheme.SocialLink[]
+  me?: boolean
+}>
+
+export declare const VPSponsors: DefineComponent<{
+  mode?: 'normal' | 'aside'
+  tier?: string
+  size?: 'xmini' | 'mini' | 'small' | 'medium' | 'big'
+  data: Sponsors[] | Sponsor[]
+}>
+
+export declare const VPTeamMembers: DefineComponent<{
+  size?: 'small' | 'medium'
+  members: DefaultTheme.TeamMember[]
+}>
+
 export declare const VPTeamPage: DefineComponent
+
 export declare const VPTeamPageSection: DefineComponent
+
 export declare const VPTeamPageTitle: DefineComponent
